@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Grocery List</title>
+  </head>
+  <body>
+    
+    <h1 id="headerEl">GROCERY LIST</h1>
+    <h3 id="estimated-total"></h3>
+    
+    <div id="sidebar">
+      <button class="sidebar-btn" id="view-user-list">Grocery List</button>
+      <button class="sidebar-btn" id="view-shopping-list">Shopping List</button>
+      <button class="sidebar-btn" id="view-hidden-items">Hidden Items</button>
+      <button class="sidebar-btn" id="view-trash-items">🗑️ Trash</button>
+      <button class="sidebar-btn" id="select-all">Select All</button>
+      <button class="sidebar-btn" id="deselect-all">Deselect All</button>
+      <button class="sidebar-btn" id="print">🖨️ Print</button>
+      <button class="sidebar-btn" id="search-btn">Search</button>
+    </div>
+
+    <div class="main">
+      <div class="input-container">
+      <div class="field">
+        <label for="item">Grocery Item</label>
+        <input class="grocery-input" type="text" id="item">
+      </div>
+      <div class="field price-wrapper">
+        <label for="price">Price</label>
+        <span class="currency-symbol">$</span>
+        <input class="grocery-input" type="number" id="price" step="0.01" min="0">
+      </div>
+      <div class="field">
+        <label for="store">Grocery Store</label>
+        <select class="grocery-input" type="text" id="store" value="Walmart">
+          <option value="walmart">Walmart</option>
+          <option value="hyvee">HyVee</option>
+          <option value="fareWay">FareWay</option>
+          </select>
+      </div>
+      <div class="field">
+        <label for="aisle">Aisle</label>
+        <input class="grocery-input" list="aisles" id="aisle" placeholder="Optional">
+        <datalist id="aisles">
+          <option value="A1">
+          <option value="A2">
+          <option value="A3">
+          <option value="A4">
+          <option value="A5">
+          <option value="A6">
+          <option value="A7">
+          <option value="A8">
+          <option value="A9">
+          <option value="A10">
+          <option value="A11">
+          <option value="A12">
+          <option value="A13">
+          <option value="A14">
+          <option value="A15">
+          <option value="A16">
+          <option value="A17">
+          <option value="A18">
+          <option value="A19">
+          <option value="A20">
+          <option value="A21">
+          <option value="A22">
+          <option value="A23">
+          <option value="A24">
+          <option value="A25">
+          <option value="A26">
+          <option value="A27">
+          <option value="A28">
+          <option value="A29">
+          <option value="A30">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="group">Group</label>
+        <input class="grocery-input" type="text" id="group" placeholder="Optional. Example: pizza">
+      </div> 
+      </div>
+      <div class="add-btn-container">
+        <button id="add-item-btn">Add To Grocery List</button>
+      </div>
+      <div id="display-list">        
+      </div>
+
+    </div>
+  
+
+  <div id="edit-modal" class="modal hidden">
+  <div class="modal-content">
+    <h2 id="currentId"></h2>
+    <label>Item: <input type="text" id="edit-item-name" /></label>
+    <label>Store: <input type="text" id="edit-item-store" /></label>
+    <label>Aisle: <input type="text" id="edit-item-aisle" /></label>
+    <label>Group: <input type="text" id="edit-item-group" /></label>
+    <label>Price: <input type="number" id="edit-item-price" /></label>
+    <label>Quantity: <input type="number" id="edit-item-qty" /></label>
+    <div class="modal-actions">
+      <button id="save-edit">Save</button>
+      <button id="cancel-edit">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="search-modal" class="search-modal search-hidden">
+  <input type="text" id="search-input" placeholder="Search items..." />
+  <ul id="search-results"></ul>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
